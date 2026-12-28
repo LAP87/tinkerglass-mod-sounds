@@ -85,7 +85,7 @@ int buzzer_play(unsigned int id, const char *wav, bool sync, unsigned int count)
     }
     buzzer_play_fn real = __atomic_load_n(&g_real_play, __ATOMIC_RELAXED);
     if (!real) {
-        real = (buzzer_play_fn)tg_sym_next("buzzer_play", (const void *)buzzer_play);
+        real = (buzzer_play_fn)tg_sym_next("buzzer_play", NULL);
         __atomic_store_n(&g_real_play, real, __ATOMIC_RELAXED);
     }
     return real ? real(id, wav, sync, count) : 0;
@@ -105,7 +105,7 @@ int gs_buzzer_playback(void *buzzer, unsigned int hz, unsigned int duty, int ms)
     }
     gs_playback_fn real = __atomic_load_n(&g_real_note, __ATOMIC_RELAXED);
     if (!real) {
-        real = (gs_playback_fn)tg_sym_next("gs_buzzer_playback", (const void *)gs_buzzer_playback);
+        real = (gs_playback_fn)tg_sym_next("gs_buzzer_playback", NULL);
         __atomic_store_n(&g_real_note, real, __ATOMIC_RELAXED);
     }
     return real ? real(buzzer, hz, duty, ms) : -1;
