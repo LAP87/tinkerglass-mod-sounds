@@ -32,6 +32,6 @@ duty of DJI's notes there (or sleeps through them for Off). Details and the opti
 Experimental until it has been checked on the goggles ([docs/safety.md](https://github.com/tinkerglass-org/tinkerglass/blob/main/docs/safety.md)).
 
 On Goggles N3 firmware `01.00.0900`, custom Move and Back sounds worked in a bench test.
-The manifest lists the known N3 versions `01.00.0112` through `01.00.1300`; the
-other versions have passed only the static check. Warning tones have not yet been
-tested on N3.
+The manifest lists the two N3 versions supported by tinkerglass, `01.00.0900` and
+`01.00.1500`; `01.00.1500` has passed only the static check. Warning tones have not
+yet been tested on N3.
