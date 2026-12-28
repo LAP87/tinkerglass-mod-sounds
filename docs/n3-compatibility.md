@@ -15,6 +15,6 @@ alone does not establish the running firmware version.
 
 These checks support the current port's symbol names and call path. The dynamic
 symbol table does not establish the C function signatures or which library wins
-symbol resolution when the goggles run. A bench test still needs to confirm that
-the hooks run, that custom clicks work, and that warning tones stay audible with
-**Apply to all sounds** off. No mod was installed for this check.
+symbol resolution when the goggles run. Custom Move and Back sounds worked in a
+bench test on Goggles N3 firmware `01.00.0900`. Warning-tone audibility still
+needs hardware verification. No mod was installed for the static library check.
