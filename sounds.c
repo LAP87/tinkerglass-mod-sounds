@@ -135,8 +135,12 @@ static int read_volume(void) {
 }
 
 static int read_all(void) {
+#ifdef TG_FLAT
+    return 0;   /* Goggles N3: keep stock warning volume even with a saved setting. */
+#else
     char v[8];
     return H->cfg_get(NULL, "all", v, sizeof v) <= 0 || strcmp(v, "0") != 0;   /* unset: on */
+#endif
 }
 
 /* Play the current choice once at the current volume (after a change). */

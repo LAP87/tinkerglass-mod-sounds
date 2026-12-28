@@ -1,7 +1,7 @@
 # Sounds (`sounds`)
 
 Choose how the goggles' button clicks sound and how loud the buzzer is: More → tinkerglass →
-Mods → Sounds. Settings: **Melody / Mute**, **Buzzer volume** and **Apply to all sounds**.
+Mods → Sounds. Settings: **Melody / Mute**, **Buzzer volume** and **Apply to all sounds (G3 only)**.
 
 | Choice | Move | Select | Back |
 |---|---|---|---|
@@ -17,9 +17,10 @@ Default: Wood at 50 % volume (the slider: 100 % = as designed, Original at 100 %
 …), recording and every other sound keep their stock pattern in every choice. A new choice
 applies at once and plays once as a preview; no restart.
 
-**Apply to all sounds** (on by default): the volume and Off apply to every buzzer sound, not only the
-buttons, so warnings are as loud as the clicks and Off makes the goggles silent, low-battery
-warnings included. Turn it off to keep every other sound at the stock volume and never silent.
+On Goggles 3, **Apply to all sounds** is on by default and extends volume and Off to all buzzer
+sounds, including low-battery warnings. Turn it off to keep DJI's warning volume at the stock level.
+Goggles N3 ignores the setting, including any saved value, so Sounds leaves DJI's warning volume
+unchanged even when the melody is set to **Off**.
 
 How it works: the mod interposes `buzzer_play` (libapp_util.so) in `dji_glasses` and plays its
 note lists ([patterns.h](patterns.h)) through DJI's own `BuzzerManager::playBack`, so the
